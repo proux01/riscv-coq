@@ -31,7 +31,7 @@ Ltac prove_monad_law :=
          | H: Some _ = Some _ |- _ => inversion H; clear H; subst
          | H: (_, _) = (_, _) |- _ => inversion H; clear H; subst
          | |- _ => discriminate
-         | |- _ => progress (autounfold with unf_monad_ops in *; subst; simpl in *)
+         | |- _ => progress (autounfold with unf_monad_ops in *; subst; simpl in * )
          | |- _ => solve [eauto 10]
          | H: _ \/ _ |- _ => destruct H
          | o: option _ |- _ => destruct o
